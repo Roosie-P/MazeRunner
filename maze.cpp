@@ -1,4 +1,5 @@
 #include <iostream>
+#include <windows.h>
 
 #include "maze.h"
 #include "player.h"
@@ -106,9 +107,34 @@ int Maze::maze_error_check(vector<vector<char>> maze) {
 }
 
 int Maze::maze_display(Player& player, char arr[20][20]) {
+
+    HANDLE display = GetStdHandle(STD_OUTPUT_HANDLE); //
+
 	cout << endl << endl;
 	for (int i = 0; i < 20; ++i) {
 		for (int j = 0; j < 20; ++j) {
+            if (arr[i][j] == 'P') {
+                SetConsoleTextAttribute(display, FOREGROUND_BLUE | FOREGROUND_INTENSITY);
+            }
+            else if (arr[i][j] == 'T') {
+                SetConsoleTextAttribute(display, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+            }
+            else if (arr[i][j] == 'E') {
+                SetConsoleTextAttribute(display, FOREGROUND_RED | FOREGROUND_INTENSITY);
+            }
+            else if (arr[i][j] == 'X') {
+                SetConsoleTextAttribute(display, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
+            }
+            else if (arr[i][j] == '#') {
+                SetConsoleTextAttribute(display, FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+            }
+            else if (arr[i][j] == '.') {
+                SetConsoleTextAttribute(display, 0);
+            }
+            else {
+                SetConsoleTextAttribute(display, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+            }
+
 			cout << arr[i][j];
 		}
 		cout << endl;
