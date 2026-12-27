@@ -2,10 +2,10 @@
 #define ENEMY_H_
 
 #include <vector>
-#include <utility>
 
 using namespace std;
 
+class Player;
 
 class Enemy {
     private:
@@ -21,7 +21,8 @@ class Enemy {
 
         vector<int> find_all_enemies(char maze[20][20]);
 
-        void move_enemy(char maze[20][20], int safezone_x, int safezone_y);
+        void move_enemy(Enemy& enemy, Player& player, char maze[20][20], int safezone_x, int safezone_y);
+        vector<tuple<int, int>> get_aura();
     };
 
 #endif /*ENEMY_H_*/

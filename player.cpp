@@ -3,6 +3,8 @@
 #include "maze.h"
 #include "player.h"
 
+extern bool AI_mode;
+
 int Player::get_x() {
     return x;
 }
@@ -73,6 +75,22 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 		return false;
 	}
 
+    if (move == 'p') {
+		if (AI_mode == false) {
+        clog << "Enabling AI mode." << endl;
+        AI_mode = true;
+		}
+		else if (AI_mode == true) {
+        clog << "Disabling AI mode." << endl;
+        AI_mode = false;
+		cout << "Please enter your move: ";
+		cin >> move;
+		move = tolower(move);
+		}
+		return true;
+    }
+
+
 	int x = player.get_x();
 	int y = player.get_y();
 
@@ -94,11 +112,7 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 
 			if (new_pos == 'E') {
-				player.sub_lives();
-				maze[y][x] = '.'; // remove P from current position
-				maze[safezone_y][safezone_x] = 'P'; // move P to starter position
-				player.set_y(safezone_y); // update player position
-				player.set_x(safezone_x);
+				player.die(player, maze, safezone_x, safezone_y);
 			}
 			else {
 				if (player.get_x() == maze_class.get_x_exit() && player.get_y() == maze_class.get_y_exit()) {
@@ -131,11 +145,7 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 
 			if (new_pos == 'E') {
-				player.sub_lives();
-				maze[y][x] = '.'; // remove P from current position
-				maze[safezone_y][safezone_x] = 'P'; // move P to starter position
-				player.set_y(safezone_y); // update player position
-				player.set_x(safezone_x);
+				player.die(player, maze, safezone_x, safezone_y);
 			}
 			else {
 				if (player.get_x() == maze_class.get_x_exit() && player.get_y() == maze_class.get_y_exit()) {
@@ -167,11 +177,7 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 
 			if (new_pos == 'E') {
-				player.sub_lives();
-				maze[y][x] = '.'; // remove P from current position
-				maze[safezone_y][safezone_x] = 'P'; // move P to starter position
-				player.set_y(safezone_y); // update player position
-				player.set_x(safezone_x);
+				player.die(player, maze, safezone_x, safezone_y);
 			}
 			else {
 				if (player.get_x() == maze_class.get_x_exit() && player.get_y() == maze_class.get_y_exit()) {
@@ -203,11 +209,7 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 
 			if (new_pos == 'E') {
-				player.sub_lives();
-				maze[y][x] = '.'; // remove P from current position
-				maze[safezone_y][safezone_x] = 'P'; // move P to starter position
-				player.set_y(safezone_y); // update player position
-				player.set_x(safezone_x);
+				player.die(player, maze, safezone_x, safezone_y);
 			}
 			else {
 				if (player.get_x() == maze_class.get_x_exit() && player.get_y() == maze_class.get_y_exit()) {
@@ -223,9 +225,17 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 	}
 
 	else {
-		cerr << "Error: please input a valid move. W (up), A (left), S (down) or D (right). Or Q to quit." << endl;
+		cerr << "Error: please input a valid move. W (up), A (left), S (down), D (right) or P (AI mode). Or Q to quit." << endl;
 	}
 
 player.add_turn();
 return true;
 };
+
+void Player::die(Player& player, char maze[20][20], int safezone_x, int safezone_y) {
+	player.sub_lives();
+				maze[y][x] = '.'; // remove P from current position
+				maze[safezone_y][safezone_x] = 'P'; // move P to starter position
+				player.set_y(safezone_y); // update player position
+				player.set_x(safezone_x);
+}

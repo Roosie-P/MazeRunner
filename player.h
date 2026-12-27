@@ -2,11 +2,9 @@
 #ifndef PLAYER_H_
 #define PLAYER_H_
 
-#include <vector>
-#include <utility>
-
-
 using namespace std;
+
+class Maze; 
 
 class Player {
     private:
@@ -35,6 +33,7 @@ class Player {
         void add_treasure_collected();
         void sub_treasure_remaining();
         bool move_player(Player& player, Maze& maze_class, char maze[20][20], int safezone_x, int safezone_y);
+        void die(Player& player, char maze[20][20], int safezone_x, int safezone_y);
     };
 
-#endif
+#endif /*PLAYER_H_*/

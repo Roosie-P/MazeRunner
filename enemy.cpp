@@ -1,9 +1,10 @@
 
 #include <vector>
-#include <utility>
 #include <cstdlib>
+#include <tuple>
 
 #include "enemy.h"
+#include "player.h"
 
 int Enemy::get_x() {
     return x;
@@ -33,7 +34,7 @@ vector<int> Enemy::find_all_enemies(char maze[20][20]) {
     return locations;
 }
 
-void Enemy::move_enemy(char maze[20][20], int safezone_x, int safezone_y) {
+void Enemy::move_enemy(Enemy& enemy, Player& player, char maze[20][20], int safezone_x, int safezone_y) {
     
     int x = get_x();
     int y = get_y();
@@ -41,16 +42,16 @@ void Enemy::move_enemy(char maze[20][20], int safezone_x, int safezone_y) {
     // determine allowed positions
     vector<int> dirs;
 
-    if (maze[y - 1][x] == '.' && !((y - 1) == safezone_y && x == safezone_x)) {
+    if ((maze[y - 1][x] == '.' || maze[y - 1][x] == 'P') && !((y - 1) == safezone_y && x == safezone_x)) {
         dirs.push_back(0); // up
     }
-    if (maze[y][x - 1] == '.' && !(y == safezone_y && (x - 1) == safezone_x)) {
+    if ((maze[y][x - 1] == '.' || maze[y][x - 1] == 'P') && !(y == safezone_y && (x - 1) == safezone_x)) {
         dirs.push_back(1); // left
     }
-    if (maze[y + 1][x] == '.' && !((y + 1) == safezone_y && x == safezone_x)) {
+    if ((maze[y + 1][x] == '.' || maze[y + 1][x] == 'P') && !((y + 1) == safezone_y && x == safezone_x)) {
         dirs.push_back(2); // right
     }
-    if (maze[y][x + 1] == '.' && !(y == safezone_y && (x + 1) == safezone_x)) {
+    if ((maze[y][x + 1] == '.' || maze[y][x + 1] == 'P') && !(y == safezone_y && (x + 1) == safezone_x)) {
         dirs.push_back(3); // down
     }
 
@@ -108,4 +109,20 @@ void Enemy::move_enemy(char maze[20][20], int safezone_x, int safezone_y) {
         maze[y][x + 1] = 'E'; // move E to new position
         set_x(x + 1); // update enemy position
     }
+
+    if (enemy.get_x() == player.get_x() && enemy.get_y() == player.get_y()) {
+        player.die(player, maze, safezone_x, safezone_y);
+    }
+}
+
+vector<tuple<int, int>> Enemy::get_aura() {
+    vector<tuple<int, int>> aura;
+    x = get_x();
+    y = get_y();
+
+    aura.push_back({x, y-1});
+    aura.push_back({x-1, y});
+    aura.push_back({x, y+1});
+    aura.push_back({x+1, y});
+    return aura;
 }

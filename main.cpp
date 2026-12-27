@@ -10,7 +10,6 @@
 #include <fstream> // import txt
 #include <cctype> // lower char
 
-#include <direct.h> // getcwd
 #include <bits/stdc++.h> // enemy direction
 #include <string>
 #include <vector> // temp maze
@@ -20,6 +19,7 @@
 #include "enemy.h"
 #include "maze.h"
 #include "player.h"
+#include "AI.h"
 
 
 using namespace std;
@@ -40,11 +40,12 @@ using namespace std;
 
 // }
 
+bool AI_mode = false;
+bool done = false;
 
 int main() {
 	
-	// check directories + load maze
-	// check_dir();
+	//load maze
 
 	string filename = "maze_random_spaces.txt";
 
@@ -133,13 +134,33 @@ int main() {
 
 	maze.maze_display(player, maze_arr);
 
-	if (!player.move_player(player, maze, maze_arr, safezone_x, safezone_y)) { 
+
+	tuple<int, int> next_move{};
+
+	// AI move
+	if (AI_mode == true) {
+		if (AI_move(player, maze, enemy_1, enemy_2, enemy_3, maze_arr, next_move)) {
+			int next_x = get<0>(next_move);
+			int next_y = get<1>(next_move);
+			maze_arr[player.get_y()][player.get_x()] = '.'; // remove P from current position
+			maze_arr[next_y][next_x] = 'P'; // move P to new position
+			player.set_y(next_y); // update player position
+			player.set_x(next_x);
+		}
+		player.add_turn();
+		if (done) {
+		cout << "You've won!" << endl;
+		break;
+		}
+	}
+	// Player move
+	else if (!player.move_player(player, maze, maze_arr, safezone_x, safezone_y)) { 
 		break;
 	}
 
-	enemy_1.move_enemy(maze_arr, safezone_x, safezone_y);
-	enemy_2.move_enemy(maze_arr, safezone_x, safezone_y);
-	enemy_3.move_enemy(maze_arr, safezone_x, safezone_y);
+	enemy_1.move_enemy(enemy_1, player, maze_arr, safezone_x, safezone_y);
+	enemy_2.move_enemy(enemy_2, player, maze_arr, safezone_x, safezone_y);
+	enemy_3.move_enemy(enemy_3, player, maze_arr, safezone_x, safezone_y);
 	
 	if (player.get_lives() == 0) {
 		cout << "You lose!" << endl;
@@ -147,7 +168,7 @@ int main() {
 	}
 } 
 
-	cout << "Check!";
+	cout << "check!";
 
 	return 0;
 }

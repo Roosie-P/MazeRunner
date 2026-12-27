@@ -17,6 +17,7 @@ class Maze {
         int get_y_exit();
         int maze_error_check(vector<vector<char>> maze);
         int maze_display(Player& player, char arr[20][20]);
+        bool win(Player& player, Maze& maze);
 };
 
-#endif
+#endif /*MAZE_H_*/

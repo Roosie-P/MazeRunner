@@ -4,6 +4,7 @@
 #include "maze.h"
 #include "player.h"
 
+using namespace std;
 
 void Maze::find_x(char maze[20][20]) {
     for (int i = 0; i < 20; i++) {
@@ -131,14 +132,14 @@ int Maze::maze_display(Player& player, char arr[20][20]) {
             else if (arr[i][j] == '.') {
                 SetConsoleTextAttribute(display, 0);
             }
-            else {
-                SetConsoleTextAttribute(display, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
-            }
-
 			cout << arr[i][j];
 		}
 		cout << endl;
 	}
+	
+	SetConsoleTextAttribute(display, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+
+    cout << "HINT: press P to enable AI mode." << endl;
 	cout << "Turn: " << player.get_turn() << endl;
 	cout << "Lives: " << player.get_lives() << endl;
 	cout << "Score: " << player.get_score() << endl;
@@ -146,4 +147,14 @@ int Maze::maze_display(Player& player, char arr[20][20]) {
 	cout << "Treasure remaining: " << player.get_treasure_remaining() << endl;
 	cout << endl << endl;
 	return 0;
+}
+
+bool Maze::win(Player& player, Maze& maze) {
+    if (player.get_x() == maze.get_x_exit() && player.get_y() == maze.get_y_exit()) {
+		if (player.get_treasure_remaining() == 0) {
+			return true;
+			}
+		cout << "You have not collected all treasures yet!" << endl;
+	}
+	return false;
 }
