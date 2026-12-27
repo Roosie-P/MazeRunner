@@ -95,20 +95,19 @@ int main() {
 	}
 
 
-	// title screen
+	// // title screen
 	// cout << "----------------------------------    Welcome to    ----------------------------------\n\n";
-	// cout << "███    ███  █████  ███████ ███████ ██████  ██    ██ ███    ██ ███    ██ ███████ ██████\n"
-	// 		"████  ████ ██   ██    ███  ██      ██   ██ ██    ██ ████   ██ ████   ██ ██      ██   ██\n"
-	// 		"██ ████ ██ ███████   ███   █████   ██████  ██    ██ ██ ██  ██ ██ ██  ██ █████   ██████\n"
-	// 		"██  ██  ██ ██   ██  ███    ██      ██   ██ ██    ██ ██  ██ ██ ██  ██ ██ ██      ██   ██\n"
-	// 		"██      ██ ██   ██ ███████ ███████ ██   ██  ██████  ██   ████ ██   ████ ███████ ██   ██\n\n";
+	// cout << "█   █  ██  ████ ████ ███  █  █ █  █ █  █ ████ ███\n"
+	// 		"██ ██ █  █    █ █    █  █ █  █ ██ █ ██ █ █    █  █\n"
+	// 		"█ █ █ ████   █  ███  ███  █  █ █ ██ █ ██ ███  ███\n"
+	// 		"█   █ █  █  █   █    █ █  █  █ █  █ █  █ █    █ █\n"
+	// 		"█   █ █  █ ████ ████ █  █  ██  █  █ █  █ ████ █  █\n\n";
 	// cout << "---------------------------------------------------------------------------------------"<< endl;
 	// cout << "Loading '" << filename << "'..." << endl;
 
 	// Sleep(4000);
 	// system("cls");
 
-	// --------------------------------------------
 
 	// Find P
 	Player player;
@@ -149,12 +148,15 @@ int main() {
 		}
 		player.add_turn();
 		if (done) {
+		maze.maze_display(player, maze_arr);
 		cout << "You've won!" << endl;
 		break;
 		}
 	}
 	// Player move
-	else if (!player.move_player(player, maze, maze_arr, safezone_x, safezone_y)) { 
+	else if (!player.move_player(player, maze, maze_arr, safezone_x, safezone_y)) {
+		maze.maze_display(player, maze_arr);
+		cout << "You've won!" << endl;
 		break;
 	}
 
@@ -167,8 +169,6 @@ int main() {
 		break;
 	}
 } 
-
-	cout << "check!";
 
 	return 0;
 }

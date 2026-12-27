@@ -105,7 +105,9 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 			else if (new_pos == 'X') {
 				if (player.get_treasure_remaining() == 0) {
-				cout << "You've won!" << endl;
+				maze[y][x] = '.'; // remove P from current position
+				maze[y - 1][x] = 'P'; // move P to new position
+				player.set_y(y - 1); // update player position
 				return false;
 				}
 				cout << "You have not collected all treasures yet!" << endl;
@@ -138,7 +140,9 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 			else if (new_pos == 'X') {
 				if (player.get_treasure_remaining() == 0) {
-				cout << "You've won!" << endl;
+				maze[y][x] = '.'; // remove P from current position
+				maze[y][x - 1] = 'P'; // move P to new position
+				player.set_x(x + 1); // update player position
 				return false;
 				}
 				cout << "You have not collected all treasures yet!" << endl;
@@ -170,7 +174,9 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 			else if (new_pos == 'X') {
 				if (player.get_treasure_remaining() == 0) {
-				cout << "You've won!" << endl;
+				maze[y][x] = '.'; // remove P from current position
+				maze[y + 1][x] = 'P'; // move P to new position
+				player.set_y(y + 1); // update player position
 				return false;
 				}
 				cout << "You have not collected all treasures yet!" << endl;
@@ -202,7 +208,9 @@ bool Player::move_player(Player& player, Maze& maze_class, char maze[20][20], in
 			}
 			else if (new_pos == 'X') {
 				if (player.get_treasure_remaining() == 0) {
-				cout << "You've won!" << endl;
+				maze[y][x] = '.'; // remove P from current position
+				maze[y][x + 1] = 'P'; // move P to new position
+				player.set_x(x + 1); // update player position
 				return false;
 				}
 				cout << "You have not collected all treasures yet!" << endl;
