@@ -164,7 +164,7 @@ bool AI_move(Player& player, Maze& maze_class, Enemy& enemy1, Enemy& enemy2, Ene
 
 
     if (player.get_treasure_remaining() > 0) {  
-        if (AI_initial_moves_treasure(player, maze_class, path_finder, maze, next_move, failsafe)) {
+        if (AI_initial_moves_treasure(player, path_finder, maze, next_move, failsafe)) {
             return true;
         }
         while (!path_finder.empty()) {
