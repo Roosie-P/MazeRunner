@@ -40,19 +40,19 @@ void Enemy::move_enemy(Enemy& enemy, Player& player, char maze[20][20], int safe
     int y = get_y();
 
     // determine allowed positions
-    vector<int> dirs;
+    vector<char> dirs;
 
     if ((maze[y - 1][x] == '.' || maze[y - 1][x] == 'P') && !((y - 1) == safezone_y && x == safezone_x)) {
-        dirs.push_back(0); // up
+        dirs.push_back('w'); // up
     }
     if ((maze[y][x - 1] == '.' || maze[y][x - 1] == 'P') && !(y == safezone_y && (x - 1) == safezone_x)) {
-        dirs.push_back(1); // left
+        dirs.push_back('a'); // left
     }
     if ((maze[y + 1][x] == '.' || maze[y + 1][x] == 'P') && !((y + 1) == safezone_y && x == safezone_x)) {
-        dirs.push_back(2); // right
+        dirs.push_back('d'); // right
     }
     if ((maze[y][x + 1] == '.' || maze[y][x + 1] == 'P') && !(y == safezone_y && (x + 1) == safezone_x)) {
-        dirs.push_back(3); // down
+        dirs.push_back('s'); // down
     }
 
     if (dirs.empty()) {
@@ -61,22 +61,7 @@ void Enemy::move_enemy(Enemy& enemy, Player& player, char maze[20][20], int safe
 
     //generate random direction
     int index = rand() % dirs.size();
-    int num = dirs[index];
-    char move;
-
-    // translate random number into directional character
-    if (num == 0) {
-        move = 'w';
-    }
-    else if (num == 1) {
-        move = 'a';
-    }
-    else if (num == 2) {
-        move = 's';
-    }
-    else {
-        move = 'd';
-    }
+    char move = dirs[index];
 
     // UP
     if (move == 'w') {

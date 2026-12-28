@@ -59,9 +59,9 @@ bool look_around_treasure(vector<vector<vector<tuple<int, int>>>>& all_paths, ve
     vector<tuple<int, int>>& last_step = cur_path.back();
 
     // Explore every position in the last step
-    for (const auto& position : last_step) {
-    const int x = get<0>(position);
-    const int y = get<1>(position);
+    for (auto& position : last_step) {
+    int x = get<0>(position);
+    int y = get<1>(position);
 
     	if (maze[y - 1][x] == '.' && check_vector(all_paths, {x, y - 1}) && check_temp_vec(temp_vec, {x, y - 1}) && check_enemies(all_aura, {x, y - 1})) {
             temp_vec.push_back({x, (y - 1)});
@@ -105,9 +105,9 @@ bool look_around_exit(vector<vector<vector<tuple<int, int>>>>& all_paths, vector
     vector<tuple<int, int>>& last_step = cur_path.back();
 
     // Explore every position in the last step
-    for (const auto& position : last_step) {
-    const int x = get<0>(position);
-    const int y = get<1>(position);
+    for (auto& position : last_step) {
+    int x = get<0>(position);
+    int y = get<1>(position);
 
     	if (maze[y - 1][x] == '.' && check_vector(all_paths, {x, y - 1}) && check_temp_vec(temp_vec, {x, y - 1}) && check_enemies(all_aura, {x, y - 1})) {
     		temp_vec.push_back({x, (y - 1)});
@@ -164,7 +164,7 @@ bool AI_move(Player& player, Maze& maze_class, Enemy& enemy1, Enemy& enemy2, Ene
 
 
     if (player.get_treasure_remaining() > 0) {  
-        if (AI_initial_moves_treasure(player, path_finder, maze, next_move, failsafe)) {
+        if (AI_initial_moves_treasure(player, path_finder, all_aura, maze, next_move, failsafe)) {
             return true;
         }
         while (!path_finder.empty()) {
@@ -185,7 +185,7 @@ bool AI_move(Player& player, Maze& maze_class, Enemy& enemy1, Enemy& enemy2, Ene
 
     else {
         
-        if (AI_initial_moves_exit(player, maze_class, path_finder, maze, next_move, failsafe)) {
+        if (AI_initial_moves_exit(player, path_finder, all_aura, maze, next_move, failsafe)) {
             return true;
         }
         while (!path_finder.empty()) {
@@ -206,19 +206,19 @@ bool AI_move(Player& player, Maze& maze_class, Enemy& enemy1, Enemy& enemy2, Ene
 return false;
 }
 
-bool AI_initial_moves_treasure(Player& player, vector<vector<vector<tuple<int, int>>>>& path_finder, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe) {
+bool AI_initial_moves_treasure(Player& player, vector<vector<vector<tuple<int, int>>>>& path_finder, vector<vector<tuple<int, int>>> all_aura, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe) {
     
     // get curr player pos
     int p_x = player.get_x();
     int p_y = player.get_y();
     // determine initial allowed paths from player pos
-    if (maze[p_y - 1][p_x] == '.') {
+    if (maze[p_y - 1][p_x] == '.' && check_enemies(all_aura, {p_x, p_y - 1})) {
         add_position(path_finder, p_x, (p_y - 1)); // up
     }
-    else if (maze[p_y - 1][p_x] == '.' || (maze[p_y - 1][p_x] == '#')) {
+    else if ((maze[p_y - 1][p_x] == '.' || (maze[p_y - 1][p_x] == '#') && check_enemies(all_aura, {p_x, p_y - 1}))) {
         failsafe.push_back({p_x, (p_y - 1)});
     }
-    else if (maze[p_y - 1][p_x] == 'T') {
+    else if (maze[p_y - 1][p_x] == 'T' && check_enemies(all_aura, {p_x, p_y - 1})) {
         player.add_score();
         player.add_treasure_collected();
         player.sub_treasure_remaining();
@@ -228,36 +228,36 @@ bool AI_initial_moves_treasure(Player& player, vector<vector<vector<tuple<int, i
     if (maze[p_y][p_x - 1] == '.') {
         add_position(path_finder, (p_x - 1), p_y); // left
     }
-    else if (maze[p_y][p_x - 1] == '.' || (maze[p_y][p_x - 1] == '#')) {
+    else if ((maze[p_y][p_x - 1] == '.' || (maze[p_y][p_x - 1] == '#')) && check_enemies(all_aura, {p_x - 1, p_y})) {
         failsafe.push_back({(p_x - 1), p_y});
     }
-    else if (maze[p_y][p_x - 1] == 'T') {
+    else if (maze[p_y][p_x - 1] == 'T' && check_enemies(all_aura, {p_x - 1, p_y})) {
         player.add_score();
         player.add_treasure_collected();
         player.sub_treasure_remaining();
         next_move = {p_x - 1, p_y};
         return true;
     }
-    if (maze[p_y + 1][p_x] == '.') {
+    if (maze[p_y + 1][p_x] == '.' && check_enemies(all_aura, {p_x, p_y + 1})) {
         add_position(path_finder, p_x, (p_y + 1)); // right
     }
-    else if (maze[p_y + 1][p_x] == '.' || (maze[p_y + 1][p_x] == '#')) {
+    else if ((maze[p_y + 1][p_x] == '.' || (maze[p_y + 1][p_x] == '#')) && check_enemies(all_aura, {p_x, p_y + 1})) {
         failsafe.push_back({p_x, (p_y + 1)});
     }
-    else if (maze[p_y + 1][p_x] == 'T') {
+    else if (maze[p_y + 1][p_x] == 'T' && check_enemies(all_aura, {p_x, p_y + 1})) {
         player.add_score();
         player.add_treasure_collected();
         player.sub_treasure_remaining();
         next_move = {p_x, p_y + 1};
         return true;
     }
-    if (maze[p_y][p_x + 1] == '.') {
+    if (maze[p_y][p_x + 1] == '.' && check_enemies(all_aura, {p_x + 1, p_y})) {
         add_position(path_finder, (p_x + 1), p_y); // down
     }
-    else if (maze[p_y][p_x + 1] == '.' || (maze[p_y][p_x + 1] == '#')) {
+    else if ((maze[p_y][p_x + 1] == '.' || (maze[p_y][p_x + 1] == '#')) && check_enemies(all_aura, {p_x + 1, p_y})) {
         failsafe.push_back({(p_x + 1), p_y});
     }
-    else if (maze[p_y][p_x + 1] == 'T') {
+    else if (maze[p_y][p_x + 1] == 'T' && check_enemies(all_aura, {p_x + 1, p_y})) {
         player.add_score();
         player.add_treasure_collected();
         player.sub_treasure_remaining();
@@ -267,16 +267,16 @@ bool AI_initial_moves_treasure(Player& player, vector<vector<vector<tuple<int, i
 return false;
 }
 
-bool AI_initial_moves_exit(Player& player, Maze& maze_class, vector<vector<vector<tuple<int, int>>>>& path_finder, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe) {
+bool AI_initial_moves_exit(Player& player, vector<vector<vector<tuple<int, int>>>>& path_finder, vector<vector<tuple<int, int>>> all_aura, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe) {
     
     // get curr player pos
     int p_x = player.get_x();
     int p_y = player.get_y();
     // determine initial allowed paths from player pos
-    if (maze[p_y - 1][p_x] == '.') {
+    if (maze[p_y - 1][p_x] == '.' && check_enemies(all_aura, {p_x, p_y - 1})) {
         add_position(path_finder, p_x, (p_y - 1)); // up
     }
-    else if (maze[p_y - 1][p_x] == '.' || (maze[p_y - 1][p_x] == '#')) {
+    else if ((maze[p_y - 1][p_x] == '.' || (maze[p_y - 1][p_x] == '#')) && check_enemies(all_aura, {p_x, p_y - 1})) {
         failsafe.push_back({p_x, (p_y - 1)});
     }
     else if (maze[p_y - 1][p_x] == 'X') {
@@ -284,21 +284,21 @@ bool AI_initial_moves_exit(Player& player, Maze& maze_class, vector<vector<vecto
         done = true;
         return true;
     }
-    if (maze[p_y][p_x - 1] == '.') {
+    if (maze[p_y][p_x - 1] == '.' && check_enemies(all_aura, {p_x - 1, p_y})) {
         add_position(path_finder, (p_x - 1), p_y); // left
     }
-    else if (maze[p_y][p_x - 1] == '.' || (maze[p_y][p_x - 1] == '#')) {
+    else if ((maze[p_y][p_x - 1] == '.' || (maze[p_y][p_x - 1] == '#')) && check_enemies(all_aura, {p_x - 1, p_y})) {
         failsafe.push_back({(p_x - 1), p_y});
     }
-    else if (maze[p_y][p_x - 1] == 'E') {
+    else if (maze[p_y][p_x - 1] == 'X') {
         next_move = {p_x - 1, p_y};
         done = true;
         return true;
     }
-    if (maze[p_y + 1][p_x] == '.') {
+    if (maze[p_y + 1][p_x] == '.' && check_enemies(all_aura, {p_x, p_y + 1})) {
         add_position(path_finder, p_x, (p_y + 1)); // right
     }
-    else if (maze[p_y + 1][p_x] == '.' || (maze[p_y + 1][p_x] == '#')) {
+    else if ((maze[p_y + 1][p_x] == '.' || (maze[p_y + 1][p_x] == '#')) && check_enemies(all_aura, {p_x, p_y + 1})) {
         failsafe.push_back({p_x, (p_y + 1)});
     }
     else if (maze[p_y + 1][p_x] == 'X') {
@@ -306,10 +306,10 @@ bool AI_initial_moves_exit(Player& player, Maze& maze_class, vector<vector<vecto
         done = true;
         return true;
     }
-    if (maze[p_y][p_x + 1] == '.') {
+    if (maze[p_y][p_x + 1] == '.' && check_enemies(all_aura, {p_x + 1, p_y})) {
         add_position(path_finder, (p_x + 1), p_y); // down
     }
-    else if (maze[p_y][p_x + 1] == '.' || (maze[p_y][p_x + 1] == '#')) {
+    else if ((maze[p_y][p_x + 1] == '.' || (maze[p_y][p_x + 1] == '#')) && check_enemies(all_aura, {p_x + 1, p_y})) {
         failsafe.push_back({(p_x + 1), p_y});
     }
     else if (maze[p_y][p_x + 1] == 'X') {

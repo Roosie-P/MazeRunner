@@ -25,8 +25,8 @@ bool look_around_exit(vector<vector<vector<tuple<int, int>>>>& all_paths, vector
 
 bool AI_move(Player& player, Maze& maze_class, Enemy& enemy1, Enemy& enemy2, Enemy& enemy3, char maze[20][20], tuple<int, int>& next_move);
 
-bool AI_initial_moves_treasure(Player& player, vector<vector<vector<tuple<int, int>>>>& path_finder, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe);
+bool AI_initial_moves_treasure(Player& player, vector<vector<vector<tuple<int, int>>>>& path_finder, vector<vector<tuple<int, int>>> all_aura, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe);
 
-bool AI_initial_moves_exit(Player& player, Maze& maze_class, vector<vector<vector<tuple<int, int>>>>& path_finder, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe);
+bool AI_initial_moves_exit(Player& player, vector<vector<vector<tuple<int, int>>>>& path_finder, vector<vector<tuple<int, int>>> all_aura, char maze[20][20], tuple<int, int>& next_move, vector<tuple<int, int>>& failsafe);
 
 #endif /*AI_H_*/

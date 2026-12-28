@@ -26,7 +26,7 @@ using namespace std;
 
 // int check_dir() {
 // 	// get cwd
-// 	const size_t size = 1024;
+// 	size_t size = 1024;
 // 	char buffer[size];
 
 // 	if (_getcwd(buffer, size) != 0) {
@@ -47,7 +47,7 @@ int main() {
 	
 	//load maze
 
-	string filename = "maze_random_spaces.txt";
+	string filename = "maze_trapped_player.txt";
 
 	if (filename.substr(filename.find_last_of(".") + 1) != "txt") { // check if file is .txt
 	    cerr << "Error: file must be a .txt file." << endl;
