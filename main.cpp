@@ -47,7 +47,7 @@ int main() {
 	
 	//load maze
 
-	string filename = "maze_trapped_player.txt";
+	string filename = "maze_1.txt";
 
 	if (filename.substr(filename.find_last_of(".") + 1) != "txt") { // check if file is .txt
 	    cerr << "Error: file must be a .txt file." << endl;

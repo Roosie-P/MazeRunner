@@ -12,6 +12,9 @@ How to Run:
 -----------
 ./MazeRunner
 
+When wanting to add a new maze to the program, this should be added to the folder "mazes" within the MazeRunner folder.
+When wanting to load a different maze, this can be done in main.cpp on line 50, by changing 'string filename = "maze_1.txt";' to the desired maze.
+
 Controls:
 ---------
 W - Move up
@@ -62,7 +65,7 @@ Files Included:
 
 Notes:
 ------
-x
+When turning the project into a .zip, a .git folder gets created. This is not officially part of the code.
 
 Tested on:
 ----------
